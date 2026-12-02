@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Lazy Peon Dreams
 ## Notes: An idle game powered by ordinary WoW activity.
-## Version: 0.1.0
+## Version: 0.1.0-alpha.1
 ## SavedVariablesPerCharacter: LazyPeonDreamsDB
 
 Progression.lua
