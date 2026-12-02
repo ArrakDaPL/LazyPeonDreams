@@ -1,0 +1,23 @@
+# Local AI instructions and workspace settings
+AGENTS.md
+AGENTS.override.md
+AGENTS.txt
+.agents/
+.codex/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.github/copilot-instructions.md
+
+# Local credentials and environment settings
+.aws/
+.env
+.env.*
+!.env.example
+
+# Local public-release staging directory
+/.release-local/
