@@ -2,6 +2,8 @@
 
 Lazy Peon Dreams is an idle game addon for **WoW Forever**. Inspire a lazy peasant or peon to dream big by doing… monotonous WoW Forever activities.
 
+Note: This was built in Codex.
+
 ## Installation
 
 1. [Download the alpha ZIP](https://github.com/ArrakDaPL/LazyPeonDreams/releases/tag/v0.1.0-alpha.1).
