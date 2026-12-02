@@ -97,22 +97,21 @@ addon.createWorkerPreview(panel, function(worker)
     dreamArt:SetTexture("Interface\\AddOns\\LazyPeonDreams\\Media\\" .. worker.dreamArt .. ".tga")
     dreamArt:Show()
 end)
-local function formatDuration(seconds)
-    seconds = math.floor(seconds)
-    return string.format("%dh %02dm %02ds", math.floor(seconds / 3600), math.floor(seconds / 60) % 60, seconds % 60)
-end
+local formatNumber = addon.formatNumber
+local formatDuration = addon.formatDuration
 
 function addon.refreshPanel(state)
     if not panel:IsShown() or not state then return end
-    powerText:SetFormattedText("Power  %.4f", progression.power(state))
+    powerText:SetFormattedText("Power  %s", formatNumber(progression.power(state), "%.4f"))
     local track = state.tracks[selected.id]
     local page = pages[selected.id]
     local cost = progression.levelCost(track.level)
-    page.title:SetFormattedText("Level %d  |  %.2f / %.2f XP", track.level, track.xp, cost)
+    page.title:SetFormattedText("Level %s  |  %s / %s XP",
+        formatNumber(track.level, "%.0f"), formatNumber(track.xp, "%.2f"), formatNumber(cost, "%.2f"))
     page.bar:SetMinMaxValues(0, cost)
     page.bar:SetValue(track.xp)
-    page.growth:SetFormattedText("Multiplier  %.5fx   (+%.5f / sec)",
-        track.multiplier, progression.growthRate(track.level))
+    page.growth:SetFormattedText("Multiplier  %sx   (+%s / sec)",
+        formatNumber(track.multiplier, "%.5f"), formatNumber(progression.growthRate(track.level), "%.5f"))
     page.total:SetFormattedText("Time credited for XP  %s", formatDuration(track.activitySeconds))
     for _, stat in ipairs(selected.stats) do
         page.stats[stat.id]:SetFormattedText("%s  %s", stat.name, formatDuration(state.stats[stat.id]))
@@ -127,7 +126,8 @@ function addon.refreshPanel(state)
     end
     lastText:SetFormattedText("Last victory: %s", last and last.name or "None")
     if nextMilestone then
-        nextText:SetFormattedText("Next: %s at %g Power", nextMilestone.name, nextMilestone.threshold)
+        nextText:SetFormattedText("Next: %s at %s Power", nextMilestone.name,
+            formatNumber(nextMilestone.threshold, "%.0f"))
     else
         nextText:SetText("All current dreams cleared.")
     end
